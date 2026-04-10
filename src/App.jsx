@@ -9,6 +9,7 @@ function App() {
 
   const names = [...new Set(data.map((d) => d.name))];
 
+  // These 2 lines compute the ticks, but there is no need for it; we can get it from ScaleLinear
   const maxdata = Math.max(...data.map((item) => item.count));
   const ticksarray = Array.from({ length: maxdata / 5 + 2 }, (_, i) => i * 5);
 
@@ -20,9 +21,10 @@ function App() {
     .domain(names)
     .range([height,0])
     .padding(0.4);
+    // Il existe en fait .paddingInner et .paddingOuter.
 
   const bars = data.map((d, i) => (
-    <g>
+    <g> {/* the key={i} can actually go here only once: <g key={i}>*/}
       <rect
         key={i}
         x={0}
@@ -43,14 +45,19 @@ function App() {
     </g>
   ));
 
-  const grid = ticksarray.map((t, i) => (
+  const grid = ticksarray.map((
+    t,
+    i //here, instead of ticksarray.map((t,i)), use xscale.ticks(10).slice(1).map((count,i))
+  ) => (
     <g>
+      {" "}
+      {/* key={i} can go here inside the brackets of g*/}
       <line
         key={i}
         x1={xscale(t)}
         x2={xscale(t)}
-        y1={yscale(data[data.length - 1].name) - yscale.bandwidth() / 10}
-        y2={yscale(data[0].name) + yscale.bandwidth() + yscale.bandwidth() / 10}
+        y1={yscale(data[data.length - 1].name) - yscale.bandwidth() / 10} // could simply use {height} if I'd used .paddingOuter in yscale
+        y2={yscale(data[0].name) + yscale.bandwidth() + yscale.bandwidth() / 10} // could simply use {0} if I'd used .paddingOuter in yscale
         stroke={t === 0 ? "grey" : "lightgrey"}
       />
       <text
@@ -83,7 +90,7 @@ function App() {
           Number of laboratory-acquired infections, 1970-2021{" "}
         </p>
       </div>
-      <svg width={width} height={height} overflow="visible">
+      <svg width={width} height={height} style={{ overflow: 'visible' }} > 
         {grid}
         {bars}
       </svg>
