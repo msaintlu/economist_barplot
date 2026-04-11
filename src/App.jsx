@@ -24,7 +24,9 @@ function App() {
     // Il existe en fait .paddingInner et .paddingOuter.
 
   const bars = data.map((d, i) => (
-    <g> {/* the key={i} can actually go here only once: <g key={i}>*/}
+    <g>
+      {" "}
+      {/* the key={i} can actually go here only once: <g key={i}>*/}
       <rect
         key={i}
         x={0}
@@ -39,6 +41,7 @@ function App() {
         y={yscale(d.name) + yscale.bandwidth() / 2}
         fill={d.count > 8 ? "white" : "#076fa2"}
         fontSize={14}
+        dominantBaseline="middle"
       >
         {d.name}
       </text>
